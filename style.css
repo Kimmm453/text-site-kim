@@ -1,0 +1,45 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background-color: #ffffff;
+  max-width: 75ch;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  border-bottom: 2px solid #0056b3;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+nav a {
+  color: #0056b3;
+  text-decoration: none;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+caption {
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+th, td {
+  border: 1px solid #cccccc;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #f0f4f8;
+}
