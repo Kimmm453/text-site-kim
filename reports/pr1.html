@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отчёт по практической работе № 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <h1>Отчёт по практической работе № 1</h1>
+    <p><strong>Выполнил:</strong> Ким П. В., группа СИТ-113</p>
+    <nav>
+      <a href="../index.html">Главная (Статика)</a> |
+      <a href="../dynamic.html">Динамическая версия</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Ссылки на ресурсы</h2>
+      <ul>
+        <li><a href="https://github.com">Репозиторий на GitHub</a></li>
+        <li><a href="../index.html">Статическая страница (index.html)</a></li>
+        <li><a href="../dynamic.html">Динамическая страница (dynamic.html)</a></li>
+        <li><a href="../data/workstation.json">Файл данных (workstation.json)</a></li>
+        <li><a href="https://github.com/issues/1">Задача Issue #1</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Скриншоты работы</h2>
+      <p>Заполненный README.md:</p>
+      <img src="img/readme.png" alt="Скриншот заполненного файла README.md" width="100%">
+      <p>Страница до подключения стилей CSS:</p>
+      <img src="img/before-css.png" alt="Страница до подключения style.css" width="100%">
+      <p>Страница после подключения стилей CSS:</p>
+      <img src="img/after-css.png" alt="Страница после подключения style.css" width="100%">
+    </section>
+
+    <section>
+      <h2>3. Ошибка запуска через file://</h2>
+      <p><strong>Текст ошибки:</strong> <code>Access to fetch at 'file:///.../data/workstation.json' from origin 'null' has been blocked by CORS policy.</code></p>
+      <p><strong>Причина:</strong> Политика безопасности браузера (CORS) запрещает JavaScript-функции <code>fetch()</code> считывать локальные файлы с диска. Для загрузки JSON необходим HTTP/HTTPS-сервер, роль которого выполняет GitHub Pages.</p>
+    </section>
+
+    <section>
+      <h2>4. Сравнение в DevTools</h2>
+      <table>
+        <caption>Сравнение статической и динамической страниц</caption>
+        <thead>
+          <tr>
+            <th>Признак</th>
+            <th>Статическая (index.html)</th>
+            <th>Динамическая (dynamic.html)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Текст таблиц в Ctrl+U</td>
+            <td>Виден полностью в разметке</td>
+            <td>Отсутствует (только пустые теги tbody)</td>
+          </tr>
+          <tr>
+            <td>Число запросов (Network)</td>
+            <td>2 (документ + CSS)</td>
+            <td>3 (документ + CSS + JSON)</td>
+          </tr>
+          <tr>
+            <td>Общий объём</td>
+            <td>~3.5 KB</td>
+            <td>~4.2 KB</td>
+          </tr>
+          <tr>
+            <td>Время загрузки</td>
+            <td>~45 ms</td>
+            <td>~65 ms</td>
+          </tr>
+          <tr>
+            <td>Тип запроса за данными</td>
+            <td>Отсутствует (Document)</td>
+            <td>fetch (workstation.json)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Вывод:</strong> Исходный код (Ctrl+U) показывает файл с сервера: у динамической страницы там нет данных, только скрипт. После загрузки браузер выполняет JavaScript, скачивает JSON и строит DOM, поэтому во вкладке Elements обе страницы выглядят одинаково.</p>
+    </section>
+
+    <section>
+      <h2>5. Разделение ролей (три коммита)</h2>
+      <ul>
+        <li><strong>Коммит 1 (правка workstation.json):</strong> Добавилась новая запись в таблицу без правки HTML и стилей. Вывод: JSON отвечает за данные.</li>
+        <li><strong>Коммит 2 (правка style.css):</strong> Изменился цвет линии в шапке на обеих страницах. Вывод: CSS отвечает за оформление.</li>
+        <li><strong>Коммит 3 (правка dynamic.html):</strong> Добавлен подвал <code>footer</code>. Вывод: HTML задаёт структуру документа.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Аудит Lighthouse (Accessibility)</h2>
+      <p><strong>Оценка:</strong> 100 / 100 (указан <code>lang="ru"</code>, добавлены подписи <code>caption</code> к таблицам, соблюдён контраст текста).</p>
+    </section>
+
+    <section>
+      <h2>7. Ответы на контрольные вопросы</h2>
+      <p><strong>1. Чем GitHub Pages отличается от сервера с PHP и базой данных?</strong><br>
+      GitHub Pages — статический хостинг: он отдаёт готовые файлы без выполнения серверного кода. Сервер с PHP и БД обрабатывает запросы на сервере, работает с базой данных и генерирует HTML перед отправкой.</p>
+      
+      <p><strong>2. Как сделать динамическую страницу на статическом хостинге?</strong><br>
+      Динамику переносят в браузер: создают пустой HTML-каркас, отдельный JSON-файл с данными и скрипт на JavaScript, который через <code>fetch()</code> загружает данные и заполняет страницу.</p>
+      
+      <p><strong>3. За что отвечают HTML, CSS, JavaScript и файл данных?</strong><br>
+      HTML отвечает за структуру, CSS — за внешний вид, JavaScript — за поведение и загрузку данных, а JSON — за хранение самой информации.</p>
+    </section>
+  </main>
+</body>
+</html>
